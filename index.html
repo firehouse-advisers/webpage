@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Firehouse | Data Advisers</title>
-  <meta name="description" content="Independent UK GDPR advisers. Outsourced DPO, UK Article 27 representative and day-rate data protection support, from senior people who do the work themselves.">
+  <meta name="description" content="Privacy Contractors, Outsourced DPO, UK GDPR Article 27 representative, GDPR gap analysis, and senior data protection advisory.">
   <link rel="canonical" href="https://www.housingfire.com/">
 
   <!-- Open Graph (LinkedIn) -->
@@ -13,7 +13,7 @@
   <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="https://www.housingfire.com/">
   <meta property="og:title" content="Firehouse | Data Advisers">
-  <meta property="og:description" content="Data governance built to withstand scrutiny. Outsourced DPO, UK Article 27 representation and senior data protection advisory.">
+  <meta property="og:description" content="Privacy Contractor, Outsourced DPO, UK Article 27 representative, and senior data protection advisory.">
   <meta property="og:image" content="https://www.housingfire.com/og-image.png">
 
   <!-- Structured Data (JSON-LD) -->
@@ -25,7 +25,7 @@
     "legalName": "Firehouse Advisers (UK) Limited",
     "url": "https://www.housingfire.com/",
     "email": "hello@housingfire.com",
-    "description": "Independent UK GDPR advisers providing outsourced DPO, UK Article 27 representation, GDPR gap analysis, supplier due diligence, pre-acquisition due diligence and data protection training.",
+    "description": "Privacy Contractors, Outsourced DPO, UK GDPR Article 27 representative, GDPR gap analysis, and senior data protection advisory.",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "60 Tottenham Court Road, Office 2271",
@@ -149,6 +149,14 @@
       background: none;
       border: none;
       cursor: pointer;
+    }
+
+    /* Keyboard Accessibility */
+    a:focus-visible,
+    button:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--fh-red);
+      outline-offset: 3px;
     }
 
     /* Layout Container */
@@ -384,7 +392,16 @@
 
     @media (min-width: 768px) {
       .section-pad {
-        padding: 9rem 0;
+        padding: 8rem 0;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .section-pad {
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
       }
     }
 
@@ -392,17 +409,14 @@
        HERO SECTION (Soot Charcoal with Subtle Ambient Light)
        ========================================================================== */
     .hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
       background-color: var(--fh-soot);
       background-image: radial-gradient(circle at 84% 18%, rgba(255, 255, 255, 0.048) 0%, rgba(24, 25, 27, 0) 52%);
       color: var(--fh-white);
-      padding: 10.5rem 0 7.5rem;
+      padding: 8.5rem 0 5.5rem;
       border-bottom: 1px solid var(--fh-hairline-dark);
-    }
-
-    @media (min-width: 768px) {
-      .hero {
-        padding: 12.5rem 0 9.5rem;
-      }
     }
 
     .hero-inner {
@@ -813,7 +827,8 @@
     @media (min-width: 768px) {
       .scenarios-2 {
         grid-template-columns: 1fr 1fr;
-        gap: 4rem;
+        column-gap: 4rem;
+        row-gap: 3.5rem;
       }
     }
 
@@ -936,35 +951,8 @@
     .contact-btns {
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    /* ==========================================================================
-       MODAL INPUTS & FOOTER
-       ========================================================================== */
-    .minimal-textarea,
-    .minimal-input,
-    .minimal-select {
-      width: 100%;
-      background-color: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 1.15rem 1.25rem;
-      font-family: var(--fh-font-sans);
-      font-size: 0.98rem;
-      color: var(--fh-white);
-      transition: border-color 200ms var(--fh-ease);
-    }
-
-    .minimal-select option {
-      background-color: var(--fh-soot);
-      color: var(--fh-white);
-    }
-
-    .minimal-textarea:focus,
-    .minimal-input:focus,
-    .minimal-select:focus {
-      outline: none;
-      border-color: var(--fh-white);
+      align-items: center;
+      gap: 1.25rem;
     }
 
     /* Footer */
@@ -1026,124 +1014,6 @@
       color: var(--fh-white);
     }
 
-    /* ==========================================================================
-       BOOKING MODAL (Dark Glass Architectural Dialog)
-       ========================================================================== */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background-color: rgba(0, 0, 0, 0.82);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1.25rem;
-    }
-
-    .modal-overlay.open {
-      display: flex;
-    }
-
-    .modal-box {
-      width: 100%;
-      max-width: 580px;
-      background-color: var(--fh-soot);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: var(--fh-white);
-      padding: 2rem;
-      max-height: 92vh;
-      overflow-y: auto;
-    }
-
-    @media (min-width: 640px) {
-      .modal-box {
-        padding: 2.75rem;
-      }
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 1.25rem;
-      margin-bottom: 1.75rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .modal-close {
-      font-family: var(--fh-font-mono);
-      font-size: 0.85rem;
-      line-height: 1;
-      color: rgba(255, 255, 255, 0.6);
-      padding: 0.4rem 0.6rem;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .modal-close:hover {
-      color: var(--fh-white);
-      border-color: var(--fh-white);
-    }
-
-    .modal-box h2 {
-      font-family: var(--fh-font-display);
-      font-size: 2.25rem;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-    }
-
-    .modal-sub {
-      font-size: 0.9rem;
-      color: rgba(255, 255, 255, 0.65);
-      margin-bottom: 1.75rem;
-    }
-
-    .field-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
-
-    @media (min-width: 560px) {
-      .field-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .field-block {
-      margin-bottom: 1rem;
-    }
-
-    .field-label {
-      display: block;
-      font-family: var(--fh-font-mono);
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: rgba(255, 255, 255, 0.6);
-      margin-bottom: 0.45rem;
-    }
-
-    .modal-footer-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-top: 1.5rem;
-    }
-
-    .modal-success {
-      display: none;
-      padding: 1rem 0;
-    }
-
-    .modal-success.visible {
-      display: block;
-    }
-
     /* Subtle Scroll Reveal */
     .reveal {
       opacity: 0;
@@ -1162,7 +1032,7 @@
   <!-- ========================================================================
        NAVIGATION (+Firehouse Lockup)
        ======================================================================== -->
-  <header class="navbar scrolled" id="navbar">
+  <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand-lockup" aria-label="Firehouse Home">
         <span class="plus">+</span><span class="wordmark">Firehouse</span>
@@ -1177,9 +1047,12 @@
       </nav>
 
       <div class="nav-right">
-        <button type="button" class="btn btn-red btn-nav" data-open-modal="Free 30-Minute Consultation">
+        <a href="https://cal.meetergo.com/firehouse/discovery-call"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn btn-red btn-nav">
           Book a call
-        </button>
+        </a>
         <button type="button" class="mobile-toggle" id="mobileToggle" aria-expanded="false">
           MENU
         </button>
@@ -1209,9 +1082,12 @@
           </p>
 
           <div class="hero-actions">
-            <button type="button" class="btn btn-red" data-open-modal="Free 30-Minute Consultation">
-              Start the conversation
-            </button>
+            <a href="https://cal.meetergo.com/firehouse/discovery-call"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-red">
+              Book a 30-min call
+            </a>
             <a href="#what-we-do" class="btn btn-outline-light">
               Explore services &amp; rates
             </a>
@@ -1223,25 +1099,25 @@
     <!-- 01 / WHO WE HELP — CRISP WHITE (#FFFFFF) -->
     <section id="who-we-help" class="surface-white section-pad">
       <div class="container">
-        <div class="section-header reveal in-view">
+        <div class="section-header reveal">
           <span class="eyebrow"><span class="num">01 /</span> Who we help</span>
           <h2 class="display-h2">Built for organisations with real data, real constraints and real deadlines.</h2>
         </div>
 
         <div class="cols-3">
-          <article class="editorial-item reveal in-view">
+          <article class="editorial-item reveal">
             <span class="item-num">01</span>
             <h3 class="display-h3">Established organisations under pressure.</h3>
             <p>Add senior capacity when the Information Commission calls, a DPO leaves, or an audit date is fixed.</p>
           </article>
 
-          <article class="editorial-item reveal in-view">
+          <article class="editorial-item reveal">
             <span class="item-num">02</span>
             <h3 class="display-h3">Growing companies without a privacy team.</h3>
             <p>Get a DPO and a compliance roadmap that suits your size and budget.</p>
           </article>
 
-          <article class="editorial-item reveal in-view">
+          <article class="editorial-item reveal">
             <span class="item-num">03</span>
             <h3 class="display-h3">Overseas businesses with UK customers.</h3>
             <p>Find out whether the UK GDPR applies to you, and appoint a UK representative if necessary.</p>
@@ -1253,7 +1129,7 @@
     <!-- 02 / WHAT WE DO — ACCORDION WITH RATES & EMBEDDED DPO CARDS — SOOT CHARCOAL (#18191B) -->
     <section id="what-we-do" class="surface-soot section-pad">
       <div class="container">
-        <div class="section-header reveal in-view">
+        <div class="section-header reveal">
           <span class="eyebrow"><span class="num">02 /</span> What we do</span>
           <h2 class="display-h2">Tailored support</h2>
           <p class="section-lead">
@@ -1261,7 +1137,7 @@
           </p>
         </div>
 
-        <div class="accordion-list reveal in-view" id="servicesAccordion">
+        <div class="accordion-list reveal" id="servicesAccordion">
           <!-- 01: Daily Contractor -->
           <div class="acc-item open">
             <button type="button" class="acc-trigger" aria-expanded="true">
@@ -1283,11 +1159,14 @@
                 <li>Respond to customer security &amp; privacy questionnaires</li>
                 <li>Draft DPIAs, Legitimate Interests Assessments and Transfer Risk Assessments</li>
                 <li>Map your data and complete Article 30 records</li>
-                <li>Handle ICO correspondence and coordinate breach response support</li>
+                <li>Handle Information Commission correspondence and coordinate breach response support</li>
               </ul>
-              <button type="button" class="text-link-red" data-open-modal="Daily Contractor (from £799/day)">
+              <a href="https://cal.meetergo.com/firehouse/discovery-call"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="text-link-red">
                 Scope this service →
-              </button>
+              </a>
             </div>
           </div>
 
@@ -1325,9 +1204,12 @@
                     </ul>
                   </div>
                   <div>
-                    <button type="button" class="text-link-red" data-open-modal="Retainer — £499/mo">
+                    <a href="https://cal.meetergo.com/firehouse/discovery-call"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="text-link-red">
                       Discuss Retainer →
-                    </button>
+                    </a>
                   </div>
                 </article>
 
@@ -1338,7 +1220,7 @@
                       <h3 class="dpo-card-title">Statutory DPO</h3>
                     </div>
                     <div class="dpo-card-price">£899 <span>/ month</span></div>
-                    <p class="dpo-card-desc">For growing companies requiring a DPO to be registered with the ICO.</p>
+                    <p class="dpo-card-desc">For growing companies requiring a DPO to be registered with the Information Commission.</p>
                     <ul class="dpo-card-list">
                       <li>Up to one full day of work per month</li>
                       <li>Official registration as your DPO</li>
@@ -1346,9 +1228,12 @@
                     </ul>
                   </div>
                   <div>
-                    <button type="button" class="text-link-red" data-open-modal="Statutory DPO — £899/mo">
+                    <a href="https://cal.meetergo.com/firehouse/discovery-call"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="text-link-red">
                       Discuss Statutory DPO →
-                    </button>
+                    </a>
                   </div>
                 </article>
 
@@ -1367,9 +1252,12 @@
                     </ul>
                   </div>
                   <div>
-                    <button type="button" class="text-link-red" data-open-modal="Bespoke Retainer — POA">
+                    <a href="https://cal.meetergo.com/firehouse/discovery-call"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="text-link-red">
                       Discuss bespoke scope →
-                    </button>
+                    </a>
                   </div>
                 </article>
               </div>
@@ -1398,9 +1286,12 @@
                 <li>Designated London address for your public privacy notice</li>
                 <li>Secure hosting of your UK Article 30 Record of Processing Activities</li>
               </ul>
-              <button type="button" class="text-link-red" data-open-modal="UK Article 27 Representation (from £49/mo)">
+              <a href="https://cal.meetergo.com/firehouse/discovery-call"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="text-link-red">
                 Appoint UK representative →
-              </button>
+              </a>
             </div>
           </div>
 
@@ -1426,9 +1317,12 @@
                 <li>One-page executive risk memo for Board sign-off</li>
                 <li>Sequenced 90-day remediation roadmap your team can deliver in milestones</li>
               </ul>
-              <button type="button" class="text-link-red" data-open-modal="GDPR Gap Analysis (from £3,995)">
+              <a href="https://cal.meetergo.com/firehouse/discovery-call"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="text-link-red">
                 Request fixed-fee quote →
-              </button>
+              </a>
             </div>
           </div>
 
@@ -1454,9 +1348,12 @@
                 <li>Engineering &amp; product workshops covering Privacy by Design and AI</li>
                 <li>Attendance logs and tailored slide decks retained as audit evidence</li>
               </ul>
-              <button type="button" class="text-link-red" data-open-modal="Data Protection Training (from £1,950/session)">
+              <a href="https://cal.meetergo.com/firehouse/discovery-call"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="text-link-red">
                 Book a training session →
-              </button>
+              </a>
             </div>
           </div>
 
@@ -1482,9 +1379,12 @@
                 <li>Transfer Risk Assessments (TRAs), UK Addendum &amp; UK–US Data Bridge checks</li>
                 <li>Clear approve / approve-with-conditions / reject sign-off sheet</li>
               </ul>
-              <button type="button" class="text-link-red" data-open-modal="Supplier Due Diligence (from £2,800/vendor)">
+              <a href="https://cal.meetergo.com/firehouse/discovery-call"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="text-link-red">
                 Scope vendor vetting →
-              </button>
+              </a>
             </div>
           </div>
 
@@ -1506,13 +1406,16 @@
                 Focused buy-side and sell-side data protection reviews for fund managers, acquirers and founders — identifying regulatory exposure, unlawful data assets, legacy breach liabilities and post-close integration priorities.
               </p>
               <ul class="acc-bullets">
-                <li>Data room review of lawful bases, consents, historic breaches &amp; ICO filings</li>
+                <li>Data room review of lawful bases, consents, historic breaches &amp; Information Commission filings</li>
                 <li>Red-flag report highlighting deal risks and warranty/indemnity points</li>
                 <li>Prioritised 100-day post-completion integration roadmap</li>
               </ul>
-              <button type="button" class="text-link-red" data-open-modal="Pre-Acquisition Due Diligence (Bespoke quote)">
+              <a href="https://cal.meetergo.com/firehouse/discovery-call"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="text-link-red">
                 Scope deal diligence →
-              </button>
+              </a>
             </div>
           </div>
         </div>
@@ -1522,12 +1425,12 @@
     <!-- 03 / WHAT OUR SERVICES LOOK LIKE — CRISP WHITE (#FFFFFF) -->
     <section id="clients-we-can-help" class="surface-white section-pad">
       <div class="container">
-        <div class="section-header reveal in-view" style="margin-bottom: 3rem;">
+        <div class="section-header reveal" style="margin-bottom: 3rem;">
           <span class="eyebrow"><span class="num">03 /</span> What our services look like</span>
           <h2 class="display-h2">Concrete assistance.</h2>
         </div>
 
-        <div class="reveal in-view">
+        <div class="reveal">
           <div class="sub-divider-light">
             <span class="note"><i>Illustrative scenarios showing how we can work with organisations at different stages:</i></span>
           </div>
@@ -1546,6 +1449,20 @@
                 A UK scale-up with no in-house privacy team faces an enterprise customer's security questionnaire. We can provide ad hoc support to answer the questionnaire, map their data, and build a roadmap they can deliver in milestones.
               </p>
             </div>
+
+            <div class="scenario-quote muted-rule">
+              <span class="tag">Scenario 03 // Investment Manager</span>
+              <p>
+                A mid-market private equity firm is acquiring a data-intensive B2B platform on a tight exclusivity window. We can review the virtual data room for unlawful data sourcing, historic breach exposure and vendor transfer gaps, delivering a concise red-flag report for the investment committee and a 100-day post-close remediation plan.
+              </p>
+            </div>
+
+            <div class="scenario-quote">
+              <span class="tag">Scenario 04 // Alternative Fund ManCo</span>
+              <p>
+                A Luxembourg-regulated ManCo marketing funds to UK institutional investors needs to align investor onboarding, KYC/AML data flows and delegated portfolio manager agreements across both EU and UK GDPR. We can map cross-border controller-processor roles, vet key fund administrators and provide ongoing senior oversight for the board.
+              </p>
+            </div>
           </div>
         </div>
       </div>
@@ -1554,7 +1471,7 @@
     <!-- 04 / OUR APPROACH — SOOT CHARCOAL (#18191B) -->
     <section id="our-approach" class="surface-soot section-pad">
       <div class="container">
-        <div class="section-header reveal in-view">
+        <div class="section-header reveal">
           <span class="eyebrow"><span class="num">04 /</span> Our approach</span>
           <h2 class="display-h2">Pragmatic, structured and audit-ready.</h2>
           <p class="section-lead">
@@ -1563,32 +1480,32 @@
         </div>
 
         <div class="approach-grid">
-          <article class="editorial-item reveal in-view">
+          <article class="editorial-item reveal">
             <span class="item-num">01</span>
             <h3 class="display-h3">Advice you can act on.</h3>
             <p>We tell you what to do, in what order, and what can wait. Our aim is to help you launch, not to stop you.</p>
           </article>
 
-          <article class="editorial-item reveal in-view">
+          <article class="editorial-item reveal">
             <span class="item-num">02</span>
             <h3 class="display-h3">A view across jurisdictions.</h3>
             <p>One consistent approach across UK GDPR, EU GDPR and US state privacy laws, with the EU AI Act in view for AI projects.</p>
           </article>
 
-          <article class="editorial-item reveal in-view">
+          <article class="editorial-item reveal">
             <span class="item-num">03</span>
             <h3 class="display-h3">Decisions your board can make.</h3>
             <p>Plain-English reporting, including a one-page risk memo that says which risks to fix, which to accept and why.</p>
           </article>
 
-          <article class="editorial-item reveal in-view">
+          <article class="editorial-item reveal">
             <span class="item-num">04</span>
             <h3 class="display-h3">A team you can trust.</h3>
             <p>You meet the team before work starts, and the people you meet are the people who do the work.</p>
           </article>
         </div>
 
-        <div class="approach-closing reveal in-view">
+        <div class="approach-closing reveal">
           <p class="closing-headline">Fixing early is cheaper.</p>
           <p class="fine-print">
             In severe cases, the UK GDPR fines can reach £17.5m or 4% of global annual turnover, whichever is higher. In practice, the larger costs are usually a failed audit, a stalled enterprise deal or a loss of customer trust.
@@ -1601,7 +1518,7 @@
     <section id="contact" class="surface-white section-pad">
       <div class="container">
         <div class="contact-layout">
-          <div class="contact-left reveal in-view">
+          <div class="contact-left reveal">
             <span class="eyebrow"><span class="num">05 /</span> Get in touch</span>
             <h2 class="display-h2">Start the conversation.</h2>
             <p>
@@ -1609,12 +1526,15 @@
             </p>
           </div>
 
-          <div class="reveal in-view">
+          <div class="reveal">
             <form id="contactForm">
-              <textarea id="contactBrief" class="minimal-textarea" placeholder="Briefly tell us who you are, what you need and any deadlines. A senior consultant will reply personally within one working day." required=""></textarea>
+              <textarea id="contactBrief" class="minimal-textarea" placeholder="Briefly tell us who you are, what you need and any deadlines. A senior consultant will reply personally within one working day." required></textarea>
 
               <div class="contact-btns">
                 <button type="submit" class="btn btn-red">Email us</button>
+                <button type="button" id="contactCopyBtn" style="font-family: var(--fh-font-mono); font-size: 0.74rem; color: var(--fh-slate);">
+                  Or copy hello@housingfire.com
+                </button>
               </div>
             </form>
           </div>
@@ -1650,84 +1570,6 @@
   </footer>
 
   <!-- ========================================================================
-       BOOKING MODAL ("Book a free 30-minute call")
-       ======================================================================== -->
-  <div class="modal-overlay" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-box">
-      <div class="modal-head">
-        <span class="eyebrow" style="color: rgba(255,255,255,0.6);">
-          <span class="num">+</span> Firehouse // 30-Min Scoping Call
-        </span>
-        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">X</button>
-      </div>
-
-      <div id="modalFormWrap">
-        <h2 id="modalTitle">Start with a conversation.</h2>
-        <p class="modal-sub">
-          Speak directly with a senior consultant. We reply within one working day. No obligation, no jargon.
-        </p>
-
-        <form id="modalBookingForm">
-          <div class="field-grid">
-            <div>
-              <label for="mName" class="field-label">Your name</label>
-              <input type="text" id="mName" class="minimal-input" placeholder="Alex Mercer" required="">
-            </div>
-            <div>
-              <label for="mEmail" class="field-label">Work email</label>
-              <input type="email" id="mEmail" class="minimal-input" placeholder="alex@company.com" required="">
-            </div>
-          </div>
-
-          <div class="field-grid">
-            <div>
-              <label for="mOrg" class="field-label">Organisation</label>
-              <input type="text" id="mOrg" class="minimal-input" placeholder="Company name" required="">
-            </div>
-            <div>
-              <label for="mTopic" class="field-label">Focus area</label>
-              <select id="mTopic" class="minimal-select">
-                <option value="Free 30-Minute Consultation">General UK GDPR / Scoping Call</option>
-                <option value="Daily Contractor (from £799/day)">Daily Contractor (from £799/day)</option>
-                <option value="Retainer — £499/mo">Retainer (£499/mo)</option>
-                <option value="Statutory DPO — £899/mo">Statutory DPO (£899/mo)</option>
-                <option value="Bespoke Retainer — POA">Bespoke Retainer (POA)</option>
-                <option value="UK Article 27 Representation (from £49/mo)">UK Article 27 Representation (from £49/mo)</option>
-                <option value="GDPR Gap Analysis (from £3,995)">GDPR Gap Analysis (from £3,995)</option>
-                <option value="Data Protection Training (from £1,950/session)">Data Protection Training (from £1,950/session)</option>
-                <option value="Supplier Due Diligence (from £2,800/vendor)">Supplier Due Diligence (from £2,800/vendor)</option>
-                <option value="Pre-Acquisition Due Diligence (Bespoke quote)">Pre-Acquisition Due Diligence (Bespoke quote)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field-block">
-            <label for="mNotes" class="field-label">Context or deadlines (optional)</label>
-            <textarea id="mNotes" class="minimal-textarea" style="min-height: 90px; margin-bottom: 0;" placeholder="Briefly tell us what you're dealing with and any fixed dates."></textarea>
-          </div>
-
-          <div class="modal-footer-actions">
-            <button type="submit" class="btn btn-red">Request 30-minute call</button>
-            <button type="button" id="modalCopyBtn" style="font-family: var(--fh-font-mono); font-size: 0.74rem; color: rgba(255,255,255,0.6);">
-              Or copy hello@housingfire.com
-            </button>
-          </div>
-        </form>
-      </div>
-
-      <div class="modal-success" id="modalSuccess">
-        <span class="eyebrow" style="margin-bottom: 0.75rem;"><span class="num">01 /</span> Request Prepared</span>
-        <h3 class="display-h3" id="successHeading" style="margin-bottom: 0.75rem;">Thank you.</h3>
-        <p id="successText" style="font-size: 0.94rem; color: rgba(255,255,255,0.72); margin-bottom: 1.5rem;"></p>
-        <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
-          <a id="mailtoDirectBtn" href="mailto:hello@housingfire.com" class="btn btn-red">Open in Email Client</a>
-          <button type="button" id="doneModalBtn" class="btn btn-outline-light">Close</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================================
        INTERACTIVE SCRIPT
        ======================================================================== -->
   <script>
@@ -1737,9 +1579,11 @@
       const mobileToggle = document.getElementById('mobileToggle');
       const mobileDrawer = document.getElementById('mobileDrawer');
 
-      window.addEventListener('scroll', () => {
+      const updateNavbar = () => {
         navbar.classList.toggle('scrolled', window.scrollY > 24);
-      }, { passive: true });
+      };
+      updateNavbar();
+      window.addEventListener('scroll', updateNavbar, { passive: true });
 
       mobileToggle?.addEventListener('click', () => {
         const open = mobileDrawer.classList.toggle('open');
@@ -1775,12 +1619,12 @@
         });
       });
 
-      function copyAddress(btn, defaultLabel, copiedLabel) {
+      function copyText(text, btn, defaultLabel, copiedLabel) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(EMAIL);
+          navigator.clipboard.writeText(text);
         } else {
-          const temp = document.createElement('input');
-          temp.value = EMAIL;
+          const temp = document.createElement('textarea');
+          temp.value = text;
           document.body.appendChild(temp);
           temp.select();
           document.execCommand('copy');
@@ -1790,8 +1634,8 @@
         setTimeout(() => { btn.textContent = defaultLabel; }, 2400);
       }
 
-      document.getElementById('modalCopyBtn')?.addEventListener('click', function () {
-        copyAddress(this, 'Or copy hello@housingfire.com', 'Copied hello@housingfire.com');
+      document.getElementById('contactCopyBtn')?.addEventListener('click', function () {
+        copyText(EMAIL, this, 'Or copy hello@housingfire.com', 'Copied hello@housingfire.com');
       });
 
       document.getElementById('contactForm')?.addEventListener('submit', function (e) {
@@ -1799,64 +1643,6 @@
         const brief = document.getElementById('contactBrief').value.trim();
         const subject = encodeURIComponent('Data Protection Enquiry — Firehouse Advisers');
         window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${encodeURIComponent(brief)}`;
-      });
-
-      const modal = document.getElementById('bookingModal');
-      const topicSelect = document.getElementById('mTopic');
-      const formWrap = document.getElementById('modalFormWrap');
-      const successWrap = document.getElementById('modalSuccess');
-
-      function openModal(topic) {
-        if (topic && topicSelect) {
-          const match = Array.from(topicSelect.options).find(o => o.value === topic);
-          if (match) topicSelect.value = topic;
-        }
-        formWrap.style.display = 'block';
-        successWrap.classList.remove('visible');
-        modal.classList.add('open');
-        document.body.style.overflow = 'hidden';
-      }
-
-      function closeModal() {
-        modal.classList.remove('open');
-        document.body.style.overflow = '';
-      }
-
-      document.querySelectorAll('[data-open-modal]').forEach(el => {
-        el.addEventListener('click', () => openModal(el.getAttribute('data-open-modal')));
-      });
-
-      document.getElementById('closeModalBtn')?.addEventListener('click', closeModal);
-      document.getElementById('doneModalBtn')?.addEventListener('click', closeModal);
-      modal?.addEventListener('click', (e) => {
-        if (e.target === modal) closeModal();
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
-      });
-
-      document.getElementById('modalBookingForm')?.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const name = document.getElementById('mName').value.trim();
-        const email = document.getElementById('mEmail').value.trim();
-        const org = document.getElementById('mOrg').value.trim();
-        const topic = topicSelect.value;
-        const notes = document.getElementById('mNotes').value.trim();
-
-        const subject = encodeURIComponent(`30-Min Call Request: ${topic} (${org})`);
-        const body = encodeURIComponent(
-          `Name: ${name}\nOrganisation: ${org}\nWork Email: ${email}\nFocus: ${topic}\n\nContext / Deadlines:\n${notes || 'None specified.'}`
-        );
-
-        const href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
-        document.getElementById('mailtoDirectBtn').setAttribute('href', href);
-        document.getElementById('successHeading').textContent = `Thank you, ${name}.`;
-        document.getElementById('successText').textContent =
-          `We have prepared your consultation request for ${org} (${topic}). A senior consultant will reply personally to ${email} within one working day.`;
-
-        formWrap.style.display = 'none';
-        successWrap.classList.add('visible');
-        window.location.href = href;
       });
 
       const observer = new IntersectionObserver((entries) => {
