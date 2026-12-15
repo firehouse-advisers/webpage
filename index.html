@@ -696,6 +696,17 @@
       color: var(--fh-white);
     }
 
+    .surface-white .text-link-red:hover {
+      color: var(--fh-soot);
+    }
+
+    .acc-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
     /* Embedded DPO Cards Inside Accordion 02 */
     .dpo-cards-grid {
       display: grid;
@@ -855,6 +866,10 @@
       font-size: 1.05rem;
       line-height: 1.7;
       color: rgba(24, 25, 27, 0.86);
+    }
+
+    .scenario-link {
+      margin-top: 1.15rem;
     }
 
     /* ==========================================================================
@@ -1286,12 +1301,18 @@
                 <li>Designated London address for your public privacy notice</li>
                 <li>Secure hosting of your UK Article 30 Record of Processing Activities</li>
               </ul>
-              <a href="https://cal.meetergo.com/firehouse/discovery-call"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 class="text-link-red">
-                Appoint UK representative →
-              </a>
+              <div class="acc-links">
+                <a href="https://cal.meetergo.com/firehouse/discovery-call"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="text-link-red">
+                  Appoint UK representative →
+                </a>
+                <a href="/uk-article-27-representative-investment-funds"
+                   class="text-link-red">
+                  For Investment Funds &amp; ManCos →
+                </a>
+              </div>
             </div>
           </div>
 
@@ -1462,6 +1483,12 @@
               <p>
                 A Luxembourg-regulated ManCo marketing funds to UK institutional investors needs to align investor onboarding, KYC/AML data flows and delegated portfolio manager agreements across both EU and UK GDPR. We can map cross-border controller-processor roles, vet key fund administrators and provide ongoing senior oversight for the board.
               </p>
+              <div class="scenario-link">
+                <a href="/uk-article-27-representative-investment-funds"
+                   class="text-link-red">
+                  For Investment Funds &amp; ManCos →
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -1563,6 +1590,7 @@
         <div class="footer-links">
           <a href="#top">Home</a>
           <a href="#what-we-do">Services &amp; Rates</a>
+          <a href="/uk-article-27-representative-investment-funds">For Investment Funds &amp; ManCos</a>
           <a href="privacy.html">Privacy Notice</a>
         </div>
       </div>
