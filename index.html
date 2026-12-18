@@ -48,7 +48,7 @@
       "name": "Data Protection & Privacy Advisory Services",
       "itemListElement": [
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Daily Contractor" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Retainers and DPO-as-a-Service" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Retainers & DPO-as-a-Service" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "UK Article 27 Representation" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "GDPR Gap Analysis" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Data Protection Training" } },
@@ -92,12 +92,13 @@
 
   <style>
     /* ==========================================================================
-       FIREHOUSE DESIGN SYSTEM — SOOT CHARCOAL & CRISP WHITE EDITION
+       FIREHOUSE DESIGN SYSTEM - SOOT CHARCOAL & CRISP WHITE EDITION
        ========================================================================== */
     :root {
       --fh-soot: #18191B;
       --fh-white: #FFFFFF;
       --fh-slate: #5A5E66;
+      --fh-ink-body: #3A3D44;
       --fh-hairline-light: #E5E5E5;
       --fh-hairline-dark: rgba(255, 255, 255, 0.14);
       --fh-red: #C90000;
@@ -134,6 +135,10 @@
       overflow-x: hidden;
     }
 
+    main section[id] {
+      scroll-margin-top: 82px;
+    }
+
     ::selection {
       background-color: var(--fh-red);
       color: var(--fh-white);
@@ -149,6 +154,7 @@
       background: none;
       border: none;
       cursor: pointer;
+      color: inherit;
     }
 
     /* Keyboard Accessibility */
@@ -254,6 +260,27 @@
       letter-spacing: 0.08em;
     }
 
+    .text-link-red {
+      font-family: var(--fh-font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--fh-red);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: color 200ms var(--fh-ease);
+    }
+
+    .text-link-red:hover {
+      color: var(--fh-white);
+    }
+
+    .surface-white .text-link-red:hover {
+      color: var(--fh-soot);
+    }
+
     /* ==========================================================================
        STICKY NAVIGATION (+Firehouse Lockup)
        ========================================================================== */
@@ -323,13 +350,33 @@
     }
 
     .nav-links a {
+      position: relative;
+      padding: 0.35rem 0;
       font-size: 0.875rem;
-      color: rgba(255, 255, 255, 0.7);
+      color: rgba(255, 255, 255, 0.65);
       transition: color 200ms var(--fh-ease);
     }
 
-    .nav-links a:hover {
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background-color: var(--fh-red);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 240ms var(--fh-ease);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
       color: var(--fh-white);
+    }
+
+    .nav-links a.active::after {
+      transform: scaleX(1);
     }
 
     .nav-right {
@@ -369,8 +416,20 @@
       display: block;
       font-family: var(--fh-font-display);
       font-size: 1.75rem;
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(255, 255, 255, 0.72);
       padding: 0.5rem 0;
+      border-left: 2px solid transparent;
+      transition: color 200ms var(--fh-ease), padding-left 200ms var(--fh-ease), border-color 200ms var(--fh-ease);
+    }
+
+    .mobile-drawer a:hover,
+    .mobile-drawer a.active {
+      color: var(--fh-white);
+    }
+
+    .mobile-drawer a.active {
+      border-left-color: var(--fh-red);
+      padding-left: 0.85rem;
     }
 
     /* ==========================================================================
@@ -522,313 +581,32 @@
     }
 
     /* ==========================================================================
-       02 / WHAT WE DO — ACCORDION WITH RATES & EMBEDDED DPO TIER CARDS
+       02 / IN PRACTICE (Soot Charcoal)
        ========================================================================== */
-    .accordion-list {
-      border-top: 1px solid var(--fh-hairline-dark);
-    }
-
-    .acc-item {
-      border-bottom: 1px solid var(--fh-hairline-dark);
-    }
-
-    .acc-trigger {
-      width: 100%;
-      padding: 1.85rem 0;
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1.25rem;
-      text-align: left;
-    }
-
-    .acc-left {
-      display: flex;
-      align-items: baseline;
-      gap: 1.35rem;
-    }
-
-    @media (min-width: 768px) {
-      .acc-left {
-        gap: 2.75rem;
-      }
-    }
-
-    .acc-code {
-      font-family: var(--fh-font-mono);
-      font-size: 0.75rem;
-      color: rgba(255, 255, 255, 0.42);
-      transition: color 200ms var(--fh-ease);
-      flex-shrink: 0;
-    }
-
-    .acc-item.open .acc-code,
-    .acc-trigger:hover .acc-code {
-      color: var(--fh-red);
-    }
-
-    .acc-title {
-      font-family: var(--fh-font-display);
-      font-weight: 600;
-      font-size: clamp(1.55rem, 2.5vw, 2.05rem);
-      color: var(--fh-white);
-      letter-spacing: -0.015em;
-    }
-
-    .acc-right {
-      display: flex;
-      align-items: baseline;
-      gap: 1.5rem;
-      flex-shrink: 0;
-    }
-
-    .acc-rate {
-      font-family: var(--fh-font-mono);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: rgba(255, 255, 255, 0.55);
-      transition: color 200ms var(--fh-ease);
-      display: none;
-    }
-
-    @media (min-width: 680px) {
-      .acc-rate {
-        display: inline-block;
-      }
-    }
-
-    .acc-item.open .acc-rate,
-    .acc-trigger:hover .acc-rate {
-      color: var(--fh-red);
-    }
-
-    .acc-icon {
-      font-family: var(--fh-font-mono);
-      font-size: 1.25rem;
-      color: rgba(255, 255, 255, 0.5);
-      transition: color 200ms var(--fh-ease);
-      width: 16px;
-      text-align: right;
-    }
-
-    .acc-trigger:hover .acc-icon {
-      color: var(--fh-white);
-    }
-
-    .acc-body {
-      display: none;
-      padding-bottom: 2.35rem;
-    }
-
-    @media (min-width: 768px) {
-      .acc-body {
-        padding-left: 4.1rem;
-      }
-    }
-
-    .acc-item.open .acc-body {
-      display: block;
-    }
-
-    .acc-body > p {
-      font-size: 1rem;
-      color: rgba(255, 255, 255, 0.74);
-      max-width: 680px;
-      margin-bottom: 1.5rem;
-      line-height: 1.7;
-    }
-
-    .acc-mobile-rate {
-      font-family: var(--fh-font-mono);
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--fh-red);
-      display: block;
-      margin-bottom: 0.75rem;
-    }
-
-    @media (min-width: 680px) {
-      .acc-mobile-rate {
-        display: none;
-      }
-    }
-
-    .acc-bullets {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      margin-bottom: 1.65rem;
-      max-width: 660px;
-    }
-
-    .acc-bullets li {
-      font-size: 0.92rem;
-      color: rgba(255, 255, 255, 0.85);
-      display: flex;
-      align-items: flex-start;
-      gap: 0.65rem;
-      line-height: 1.5;
-    }
-
-    .acc-bullets li::before {
-      content: '+';
-      font-family: var(--fh-font-mono);
-      color: var(--fh-red);
-      font-weight: 500;
-    }
-
-    .text-link-red {
-      font-family: var(--fh-font-mono);
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--fh-red);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      transition: color 200ms var(--fh-ease);
-    }
-
-    .text-link-red:hover {
-      color: var(--fh-white);
-    }
-
-    .surface-white .text-link-red:hover {
-      color: var(--fh-soot);
-    }
-
-    .acc-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1.75rem;
-    }
-
-    /* Embedded DPO Cards Inside Accordion 02 */
-    .dpo-cards-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.25rem;
-      margin: 1.75rem 0 0.5rem;
-    }
-
-    @media (min-width: 920px) {
-      .dpo-cards-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.5rem;
-      }
-    }
-
-    .dpo-card {
-      background-color: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 1.75rem 1.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: border-color 220ms var(--fh-ease), background-color 220ms var(--fh-ease);
-    }
-
-    .dpo-card:hover {
-      border-color: rgba(255, 255, 255, 0.35);
-      background-color: rgba(255, 255, 255, 0.045);
-    }
-
-    .dpo-card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 0.65rem;
-    }
-
-    .dpo-card-title {
-      font-family: var(--fh-font-display);
-      font-weight: 600;
-      font-size: 1.55rem;
-      color: var(--fh-white);
-      line-height: 1.1;
-    }
-
-    .dpo-card-price {
-      font-family: var(--fh-font-display);
-      font-weight: 600;
-      font-size: 2.25rem;
-      line-height: 1.05;
-      color: var(--fh-white);
-      margin-bottom: 0.75rem;
-    }
-
-    .dpo-card-price span {
-      font-family: var(--fh-font-mono);
-      font-size: 0.72rem;
-      font-weight: 400;
-      color: rgba(255, 255, 255, 0.55);
-    }
-
-    .dpo-card-desc {
-      font-size: 0.88rem;
-      color: rgba(255, 255, 255, 0.66);
-      line-height: 1.58;
-      padding-bottom: 1.15rem;
-      margin-bottom: 1.15rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .dpo-card-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      margin-bottom: 1.65rem;
-    }
-
-    .dpo-card-list li {
-      font-size: 0.86rem;
-      color: rgba(255, 255, 255, 0.86);
-      display: flex;
-      align-items: flex-start;
-      gap: 0.55rem;
-      line-height: 1.45;
-    }
-
-    .dpo-card-list li::before {
-      content: '+';
-      font-family: var(--fh-font-mono);
-      color: var(--fh-red);
-      font-weight: 500;
-    }
-
-    /* ==========================================================================
-       03 / WHAT OUR SERVICES LOOK LIKE (Crisp White)
-       ========================================================================== */
-    .sub-divider-light {
+    .sub-divider-dark {
       font-family: var(--fh-font-mono);
       font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: var(--fh-slate);
+      color: rgba(255, 255, 255, 0.55);
       padding-bottom: 1rem;
       margin-bottom: 2.5rem;
-      border-bottom: 1px solid var(--fh-hairline-light);
+      border-bottom: 1px solid var(--fh-hairline-dark);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 0.5rem;
     }
 
-    .sub-divider-light span.note {
+    .sub-divider-dark span.note {
       font-family: var(--fh-font-sans);
       text-transform: none;
       letter-spacing: 0;
       font-size: 0.95rem;
-      color: var(--fh-slate);
+      color: rgba(255, 255, 255, 0.65);
     }
 
-    .scenarios-2 {
+    .practice-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 3rem;
@@ -836,40 +614,360 @@
     }
 
     @media (min-width: 768px) {
-      .scenarios-2 {
+      .practice-grid {
         grid-template-columns: 1fr 1fr;
         column-gap: 4rem;
         row-gap: 3.5rem;
       }
     }
 
-    .scenario-quote {
+    .practice-item {
       border-left: 2px solid var(--fh-red);
       padding-left: 1.75rem;
     }
 
-    .scenario-quote.muted-rule {
-      border-left-color: var(--fh-hairline-light);
+    .practice-item.muted-rule {
+      border-left-color: var(--fh-hairline-dark);
     }
 
-    .scenario-quote .tag {
+    .practice-item .tag {
       font-family: var(--fh-font-mono);
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--fh-slate);
+      color: rgba(255, 255, 255, 0.55);
       display: block;
       margin-bottom: 0.85rem;
     }
 
-    .scenario-quote p {
+    .practice-item p {
       font-size: 1.05rem;
       line-height: 1.7;
-      color: rgba(24, 25, 27, 0.86);
+      color: rgba(255, 255, 255, 0.82);
     }
 
-    .scenario-link {
+    .practice-link {
       margin-top: 1.15rem;
+    }
+
+    /* ==========================================================================
+       03 / SERVICE CATALOGUE - PURE WHITE FRAMELESS MASTER-DETAIL
+       ========================================================================== */
+    .md-white-grid {
+      border-top: 1px solid var(--fh-hairline-light);
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 900px) {
+      .md-white-grid {
+        grid-template-columns: 36fr 64fr;
+      }
+    }
+
+    .md-rail {
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 900px) {
+      .md-rail {
+        border-right: 1px solid var(--fh-hairline-light);
+      }
+    }
+
+    .md-row-wrap {
+      border-bottom: 1px solid var(--fh-hairline-light);
+    }
+
+    .md-trigger {
+      width: 100%;
+      text-align: left;
+      padding: 1.4rem 1.25rem 1.4rem 0;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      position: relative;
+      transition: padding-left 220ms var(--fh-ease), color 200ms var(--fh-ease);
+    }
+
+    .md-trigger::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background-color: var(--fh-red);
+      transform: scaleY(0);
+      transform-origin: center;
+      transition: transform 220ms var(--fh-ease);
+    }
+
+    .md-trigger.active {
+      padding-left: 1.15rem;
+    }
+
+    .md-trigger.active::before {
+      transform: scaleY(1);
+    }
+
+    .md-trigger-left {
+      display: flex;
+      align-items: baseline;
+      gap: 1.1rem;
+    }
+
+    .md-code {
+      font-family: var(--fh-font-mono);
+      font-size: 0.74rem;
+      color: #9A9EA6;
+      flex-shrink: 0;
+      transition: color 200ms var(--fh-ease);
+    }
+
+    .md-title {
+      font-family: var(--fh-font-display);
+      font-size: clamp(1.38rem, 1.8vw, 1.62rem);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: var(--fh-slate);
+      transition: color 200ms var(--fh-ease);
+    }
+
+    .md-arrow {
+      font-family: var(--fh-font-mono);
+      font-size: 0.85rem;
+      color: var(--fh-red);
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: opacity 200ms var(--fh-ease), transform 200ms var(--fh-ease);
+      flex-shrink: 0;
+    }
+
+    .md-trigger:hover .md-title,
+    .md-trigger:hover .md-code {
+      color: var(--fh-soot);
+    }
+
+    .md-trigger.active .md-code {
+      color: var(--fh-red);
+    }
+
+    .md-trigger.active .md-title {
+      color: var(--fh-soot);
+    }
+
+    .md-trigger.active .md-arrow,
+    .md-trigger:hover .md-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .md-desktop-pane {
+      display: none;
+    }
+
+    @media (min-width: 900px) {
+      .md-desktop-pane {
+        display: block;
+        padding: 1.85rem 0 2.5rem 4.25rem;
+      }
+    }
+
+    .md-mobile-pane {
+      display: none;
+    }
+
+    @media (max-width: 899px) {
+      .md-mobile-pane.open {
+        display: block;
+        padding: 0 0 2.25rem 1.15rem;
+      }
+    }
+
+    .service-sheet {
+      animation: fadeUp 220ms var(--fh-ease);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 900px) {
+      .service-sheet {
+        min-height: 460px;
+      }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sheet-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.6rem 1.5rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--fh-hairline-light);
+    }
+
+    .sheet-title {
+      font-family: var(--fh-font-display);
+      font-size: clamp(2rem, 2.8vw, 2.55rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: var(--fh-soot);
+    }
+
+    .sheet-rate {
+      font-family: var(--fh-font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--fh-red);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 899px) {
+      .sheet-header {
+        padding-bottom: 0;
+        margin-bottom: 0.85rem;
+        border-bottom: none;
+      }
+
+      .sheet-title {
+        display: none;
+      }
+    }
+
+    .sheet-desc {
+      font-size: 1.04rem;
+      line-height: 1.72;
+      color: var(--fh-ink-body);
+      max-width: 58ch;
+    }
+
+    .sheet-subhead {
+      font-family: var(--fh-font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--fh-slate);
+      margin-top: 2.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .sheet-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      max-width: 58ch;
+    }
+
+    .sheet-bullets li {
+      font-size: 0.96rem;
+      line-height: 1.56;
+      color: var(--fh-soot);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .sheet-bullets li::before {
+      content: '+';
+      font-family: var(--fh-font-mono);
+      color: var(--fh-red);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .sheet-footer {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--fh-hairline-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.5rem 2.25rem;
+    }
+
+    .sheet-footer .btn {
+      padding: 0.9rem 1.6rem;
+    }
+
+    .dpo-ledger {
+      margin-top: 2rem;
+      border-top: 1px solid var(--fh-hairline-light);
+    }
+
+    .dpo-tier-band {
+      padding: 1.6rem 0;
+      border-bottom: 1px solid var(--fh-hairline-light);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .dpo-tier-band:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    @media (min-width: 640px) {
+      .dpo-tier-band {
+        grid-template-columns: 44fr 56fr;
+        gap: 2rem;
+        align-items: start;
+      }
+    }
+
+    .dpo-tier-name {
+      font-family: var(--fh-font-display);
+      font-size: 1.48rem;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--fh-soot);
+      margin-bottom: 0.35rem;
+    }
+
+    .dpo-tier-price {
+      font-family: var(--fh-font-display);
+      font-size: 1.9rem;
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--fh-soot);
+      margin-bottom: 0.55rem;
+    }
+
+    .dpo-tier-price span {
+      font-family: var(--fh-font-mono);
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--fh-slate);
+    }
+
+    .dpo-tier-desc {
+      font-size: 0.86rem;
+      line-height: 1.56;
+      color: var(--fh-slate);
+    }
+
+    .dpo-tier-right .sheet-bullets {
+      gap: 0.55rem;
+    }
+
+    .dpo-tier-right .sheet-bullets li {
+      font-size: 0.89rem;
+      line-height: 1.48;
     }
 
     /* ==========================================================================
@@ -1055,8 +1153,8 @@
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#who-we-help">Who we help</a>
-        <a href="#what-we-do">What we do</a>
-        <a href="#clients-we-can-help">Scenarios</a>
+        <a href="#in-practice">In practice</a>
+        <a href="#what-we-do">Service catalogue</a>
         <a href="#our-approach">Our approach</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -1076,15 +1174,15 @@
 
     <div class="mobile-drawer" id="mobileDrawer">
       <a href="#who-we-help">Who we help</a>
-      <a href="#what-we-do">What we do</a>
-      <a href="#clients-we-can-help">Scenarios</a>
+      <a href="#in-practice">In practice</a>
+      <a href="#what-we-do">Service catalogue</a>
       <a href="#our-approach">Our approach</a>
       <a href="#contact">Contact</a>
     </div>
   </header>
 
   <main id="top">
-    <!-- HERO — SOOT CHARCOAL (#18191B) -->
+    <!-- HERO - SOOT CHARCOAL (#18191B) -->
     <section class="hero">
       <div class="container">
         <div class="hero-inner">
@@ -1111,7 +1209,7 @@
       </div>
     </section>
 
-    <!-- 01 / WHO WE HELP — CRISP WHITE (#FFFFFF) -->
+    <!-- 01 / WHO WE HELP - CRISP WHITE (#FFFFFF) -->
     <section id="who-we-help" class="surface-white section-pad">
       <div class="container">
         <div class="section-header reveal">
@@ -1141,349 +1239,47 @@
       </div>
     </section>
 
-    <!-- 02 / WHAT WE DO — ACCORDION WITH RATES & EMBEDDED DPO CARDS — SOOT CHARCOAL (#18191B) -->
-    <section id="what-we-do" class="surface-soot section-pad">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow"><span class="num">02 /</span> What we do</span>
-          <h2 class="display-h2">Tailored support</h2>
-          <p class="section-lead">
-            Some clients need a permanent safeguard. Others need a regulatory appointment or a few days of senior input. Select any service below to view scope, deliverables and guide rates.
-          </p>
-        </div>
-
-        <div class="accordion-list reveal" id="servicesAccordion">
-          <!-- 01: Daily Contractor -->
-          <div class="acc-item open">
-            <button type="button" class="acc-trigger" aria-expanded="true">
-              <span class="acc-left">
-                <span class="acc-code">01</span>
-                <span class="acc-title">Daily Contractor</span>
-              </span>
-              <span class="acc-right">
-                <span class="acc-rate">From £799 / day</span>
-                <span class="acc-icon" aria-hidden="true">−</span>
-              </span>
-            </button>
-            <div class="acc-body">
-              <span class="acc-mobile-rate">From £799 / day</span>
-              <p>
-                Experienced data protection professionals, engaged by the day. Cover an absence, clear a backlog or deliver a project, with no recruitment delay and no long-term commitment.
-              </p>
-              <ul class="acc-bullets">
-                <li>Respond to customer security &amp; privacy questionnaires</li>
-                <li>Draft DPIAs, Legitimate Interests Assessments and Transfer Risk Assessments</li>
-                <li>Map your data and complete Article 30 records</li>
-                <li>Handle Information Commission correspondence and coordinate breach response support</li>
-              </ul>
-              <a href="https://cal.meetergo.com/firehouse/discovery-call"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 class="text-link-red">
-                Scope this service →
-              </a>
-            </div>
-          </div>
-
-          <!-- 02: Retainers and DPO-as-a-Service (with 3 Tier Cards inside) -->
-          <div class="acc-item">
-            <button type="button" class="acc-trigger" aria-expanded="false">
-              <span class="acc-left">
-                <span class="acc-code">02</span>
-                <span class="acc-title">Retainers and DPO-as-a-Service</span>
-              </span>
-              <span class="acc-right">
-                <span class="acc-rate">From £499 / mo</span>
-                <span class="acc-icon" aria-hidden="true">+</span>
-              </span>
-            </button>
-            <div class="acc-body">
-              <span class="acc-mobile-rate">From £499 / mo</span>
-              <p>
-                Retain a Senior Adviser, or appoint a statutory Data Protection Officer, whether your appointment is mandatory under UK GDPR or a voluntary choice to show customers you take this seriously. The cost is a fraction of a full-time hire.
-              </p>
-
-              <div class="dpo-cards-grid">
-                <!-- Card 1: Retainer -->
-                <article class="dpo-card">
-                  <div>
-                    <div class="dpo-card-head">
-                      <h3 class="dpo-card-title">Retainer</h3>
-                    </div>
-                    <div class="dpo-card-price">£499 <span>/ month</span></div>
-                    <p class="dpo-card-desc">For start-ups and self-sufficient teams seeking structured senior guidance from time to time.</p>
-                    <ul class="dpo-card-list">
-                      <li>Up to 3 hours of work per month</li>
-                      <li>Non-statutory advisory role</li>
-                      <li>Privacy notice, DPIA &amp; contract reviews</li>
-                    </ul>
-                  </div>
-                  <div>
-                    <a href="https://cal.meetergo.com/firehouse/discovery-call"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="text-link-red">
-                      Discuss Retainer →
-                    </a>
-                  </div>
-                </article>
-
-                <!-- Card 2: Statutory DPO -->
-                <article class="dpo-card">
-                  <div>
-                    <div class="dpo-card-head">
-                      <h3 class="dpo-card-title">Statutory DPO</h3>
-                    </div>
-                    <div class="dpo-card-price">£899 <span>/ month</span></div>
-                    <p class="dpo-card-desc">For growing companies requiring a DPO to be registered with the Information Commission.</p>
-                    <ul class="dpo-card-list">
-                      <li>Up to one full day of work per month</li>
-                      <li>Official registration as your DPO</li>
-                      <li>Quarterly governance &amp; board risk memo</li>
-                    </ul>
-                  </div>
-                  <div>
-                    <a href="https://cal.meetergo.com/firehouse/discovery-call"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="text-link-red">
-                      Discuss Statutory DPO →
-                    </a>
-                  </div>
-                </article>
-
-                <!-- Card 3: Bespoke Retainer -->
-                <article class="dpo-card">
-                  <div>
-                    <div class="dpo-card-head">
-                      <h3 class="dpo-card-title">Bespoke Retainer</h3>
-                    </div>
-                    <div class="dpo-card-price">POA <span>bespoke retainer</span></div>
-                    <p class="dpo-card-desc">For complex organisations (250+ staff and/or undertaking high-risk processing activities).</p>
-                    <ul class="dpo-card-list">
-                      <li>Guaranteed weekly senior capacity</li>
-                      <li>UK GDPR, EU GDPR &amp; AI governance</li>
-                      <li>Custom SLAs &amp; incident tabletop drills</li>
-                    </ul>
-                  </div>
-                  <div>
-                    <a href="https://cal.meetergo.com/firehouse/discovery-call"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="text-link-red">
-                      Discuss bespoke scope →
-                    </a>
-                  </div>
-                </article>
-              </div>
-            </div>
-          </div>
-
-          <!-- 03: UK Article 27 Representation -->
-          <div class="acc-item">
-            <button type="button" class="acc-trigger" aria-expanded="false">
-              <span class="acc-left">
-                <span class="acc-code">03</span>
-                <span class="acc-title">UK Article 27 Representation</span>
-              </span>
-              <span class="acc-right">
-                <span class="acc-rate">From £49 / mo</span>
-                <span class="acc-icon" aria-hidden="true">+</span>
-              </span>
-            </button>
-            <div class="acc-body">
-              <span class="acc-mobile-rate">From £49 / mo</span>
-              <p>
-                Based outside the UK but serving UK customers? We act as your designated UK representative before the Information Commission and UK data subjects.
-              </p>
-              <ul class="acc-bullets">
-                <li>Written appointment satisfying Article 27 UK GDPR, live within 48 hours</li>
-                <li>Designated London address for your public privacy notice</li>
-                <li>Secure hosting of your UK Article 30 Record of Processing Activities</li>
-              </ul>
-              <div class="acc-links">
-                <a href="https://cal.meetergo.com/firehouse/discovery-call"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="text-link-red">
-                  Appoint UK representative →
-                </a>
-                <a href="/uk-article-27-representative-investment-funds"
-                   class="text-link-red">
-                  For Investment Funds &amp; ManCos →
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- 04: GDPR Gap Analysis -->
-          <div class="acc-item">
-            <button type="button" class="acc-trigger" aria-expanded="false">
-              <span class="acc-left">
-                <span class="acc-code">04</span>
-                <span class="acc-title">GDPR Gap Analysis</span>
-              </span>
-              <span class="acc-right">
-                <span class="acc-rate">From £3,995</span>
-                <span class="acc-icon" aria-hidden="true">+</span>
-              </span>
-            </button>
-            <div class="acc-body">
-              <span class="acc-mobile-rate">From £3,995</span>
-              <p>
-                A structured review of your current data processing, policies, vendor contracts and governance controls against UK GDPR requirements — resulting in a prioritised, practical remediation roadmap.
-              </p>
-              <ul class="acc-bullets">
-                <li>Red-amber-green risk register ranked by regulatory and commercial impact</li>
-                <li>One-page executive risk memo for Board sign-off</li>
-                <li>Sequenced 90-day remediation roadmap your team can deliver in milestones</li>
-              </ul>
-              <a href="https://cal.meetergo.com/firehouse/discovery-call"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 class="text-link-red">
-                Request fixed-fee quote →
-              </a>
-            </div>
-          </div>
-
-          <!-- 05: Data Protection Training -->
-          <div class="acc-item">
-            <button type="button" class="acc-trigger" aria-expanded="false">
-              <span class="acc-left">
-                <span class="acc-code">05</span>
-                <span class="acc-title">Data Protection Training</span>
-              </span>
-              <span class="acc-right">
-                <span class="acc-rate">From £1,950 / session</span>
-                <span class="acc-icon" aria-hidden="true">+</span>
-              </span>
-            </button>
-            <div class="acc-body">
-              <span class="acc-mobile-rate">From £1,950 / session</span>
-              <p>
-                Role-specific workshops and briefings tailored to your industry and products.
-              </p>
-              <ul class="acc-bullets">
-                <li>Board briefings on governance and regulatory accountability</li>
-                <li>Engineering &amp; product workshops covering Privacy by Design and AI</li>
-                <li>Attendance logs and tailored slide decks retained as audit evidence</li>
-              </ul>
-              <a href="https://cal.meetergo.com/firehouse/discovery-call"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 class="text-link-red">
-                Book a training session →
-              </a>
-            </div>
-          </div>
-
-          <!-- 06: Supplier Due Diligence -->
-          <div class="acc-item">
-            <button type="button" class="acc-trigger" aria-expanded="false">
-              <span class="acc-left">
-                <span class="acc-code">06</span>
-                <span class="acc-title">Supplier Due Diligence</span>
-              </span>
-              <span class="acc-right">
-                <span class="acc-rate">From £2,800 / vendor</span>
-                <span class="acc-icon" aria-hidden="true">+</span>
-              </span>
-            </button>
-            <div class="acc-body">
-              <span class="acc-mobile-rate">From £2,800 / vendor</span>
-              <p>
-                Independent privacy and security vetting of critical vendors, sub-processors and AI tools — covering Data Processing Agreements (DPAs), international transfer mechanisms and technical safeguards before you onboard.
-              </p>
-              <ul class="acc-bullets">
-                <li>Review of DPAs, sub-processor chains, security certifications &amp; AI training terms</li>
-                <li>Transfer Risk Assessments (TRAs), UK Addendum &amp; UK–US Data Bridge checks</li>
-                <li>Clear approve / approve-with-conditions / reject sign-off sheet</li>
-              </ul>
-              <a href="https://cal.meetergo.com/firehouse/discovery-call"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 class="text-link-red">
-                Scope vendor vetting →
-              </a>
-            </div>
-          </div>
-
-          <!-- 07: Pre-Acquisition Due Diligence -->
-          <div class="acc-item">
-            <button type="button" class="acc-trigger" aria-expanded="false">
-              <span class="acc-left">
-                <span class="acc-code">07</span>
-                <span class="acc-title">Pre-Acquisition Due Diligence</span>
-              </span>
-              <span class="acc-right">
-                <span class="acc-rate">Bespoke quote</span>
-                <span class="acc-icon" aria-hidden="true">+</span>
-              </span>
-            </button>
-            <div class="acc-body">
-              <span class="acc-mobile-rate">Bespoke quote</span>
-              <p>
-                Focused buy-side and sell-side data protection reviews for fund managers, acquirers and founders — identifying regulatory exposure, unlawful data assets, legacy breach liabilities and post-close integration priorities.
-              </p>
-              <ul class="acc-bullets">
-                <li>Data room review of lawful bases, consents, historic breaches &amp; Information Commission filings</li>
-                <li>Red-flag report highlighting deal risks and warranty/indemnity points</li>
-                <li>Prioritised 100-day post-completion integration roadmap</li>
-              </ul>
-              <a href="https://cal.meetergo.com/firehouse/discovery-call"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 class="text-link-red">
-                Scope deal diligence →
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 / WHAT OUR SERVICES LOOK LIKE — CRISP WHITE (#FFFFFF) -->
-    <section id="clients-we-can-help" class="surface-white section-pad">
+    <!-- 02 / IN PRACTICE - SOOT CHARCOAL (#18191B) -->
+    <section id="in-practice" class="surface-soot section-pad">
       <div class="container">
         <div class="section-header reveal" style="margin-bottom: 3rem;">
-          <span class="eyebrow"><span class="num">03 /</span> What our services look like</span>
+          <span class="eyebrow"><span class="num">02 /</span> In practice</span>
           <h2 class="display-h2">Concrete assistance.</h2>
         </div>
 
         <div class="reveal">
-          <div class="sub-divider-light">
-            <span class="note"><i>Illustrative scenarios showing how we can work with organisations at different stages:</i></span>
+          <div class="sub-divider-dark">
+            <span class="note"><i>Illustrative engagements showing how we work with organisations at different stages:</i></span>
           </div>
 
-          <div class="scenarios-2">
-            <div class="scenario-quote">
-              <span class="tag">Scenario 01 // US Market Entry</span>
+          <div class="practice-grid">
+            <div class="practice-item">
+              <span class="tag">01 // US Market Entry</span>
               <p>
                 A US software company launching in the UK needs to know whether it is caught by the UK GDPR. We can assess their processing activities, confirm whether they are in scope, act as their appointed UK representative and update their privacy notice and international transfer documents.
               </p>
             </div>
 
-            <div class="scenario-quote muted-rule">
-              <span class="tag">Scenario 02 // UK Scale-Up</span>
+            <div class="practice-item muted-rule">
+              <span class="tag">02 // UK Scale-Up</span>
               <p>
                 A UK scale-up with no in-house privacy team faces an enterprise customer's security questionnaire. We can provide ad hoc support to answer the questionnaire, map their data, and build a roadmap they can deliver in milestones.
               </p>
             </div>
 
-            <div class="scenario-quote muted-rule">
-              <span class="tag">Scenario 03 // Investment Manager</span>
+            <div class="practice-item muted-rule">
+              <span class="tag">03 // Investment Manager</span>
               <p>
                 A mid-market private equity firm is acquiring a data-intensive B2B platform on a tight exclusivity window. We can review the virtual data room for unlawful data sourcing, historic breach exposure and vendor transfer gaps, delivering a concise red-flag report for the investment committee and a 100-day post-close remediation plan.
               </p>
             </div>
 
-            <div class="scenario-quote">
-              <span class="tag">Scenario 04 // Alternative Fund ManCo</span>
+            <div class="practice-item">
+              <span class="tag">04 // Alternative Fund ManCo</span>
               <p>
                 A Luxembourg-regulated ManCo marketing funds to UK institutional investors needs to align investor onboarding, KYC/AML data flows and delegated portfolio manager agreements across both EU and UK GDPR. We can map cross-border controller-processor roles, vet key fund administrators and provide ongoing senior oversight for the board.
               </p>
-              <div class="scenario-link">
+              <div class="practice-link">
                 <a href="/uk-article-27-representative-investment-funds"
                    class="text-link-red">
                   For Investment Funds &amp; ManCos →
@@ -1495,7 +1291,25 @@
       </div>
     </section>
 
-    <!-- 04 / OUR APPROACH — SOOT CHARCOAL (#18191B) -->
+    <!-- 03 / SERVICE CATALOGUE - CRISP WHITE (#FFFFFF) -->
+    <section id="what-we-do" class="surface-white section-pad">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow"><span class="num">03 /</span> Service catalogue</span>
+          <h2 class="display-h2">Tailored support</h2>
+          <p class="section-lead">
+            Some clients need a permanent safeguard. Others need a regulatory appointment or a few days of senior input.
+          </p>
+        </div>
+
+        <div class="md-white-grid reveal" id="servicesMasterDetail">
+          <div class="md-rail" id="mdRail" role="tablist" aria-orientation="vertical"></div>
+          <div class="md-desktop-pane" id="mdDesktopPane" role="tabpanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / OUR APPROACH - SOOT CHARCOAL (#18191B) -->
     <section id="our-approach" class="surface-soot section-pad">
       <div class="container">
         <div class="section-header reveal">
@@ -1541,7 +1355,7 @@
       </div>
     </section>
 
-    <!-- 05 / CONTACT — CRISP WHITE (#FFFFFF) -->
+    <!-- 05 / CONTACT - CRISP WHITE (#FFFFFF) -->
     <section id="contact" class="surface-white section-pad">
       <div class="container">
         <div class="contact-layout">
@@ -1571,7 +1385,7 @@
   </main>
 
   <!-- ========================================================================
-       SHARED STATUTORY FOOTER — SOOT CHARCOAL (#18191B)
+       SHARED STATUTORY FOOTER - SOOT CHARCOAL (#18191B)
        ======================================================================== -->
   <footer class="footer">
     <div class="container footer-inner">
@@ -1589,7 +1403,7 @@
         <p>Registered address: 60 Tottenham Court Road, Office 2271, London, W1T 2EW, United Kingdom.</p>
         <div class="footer-links">
           <a href="#top">Home</a>
-          <a href="#what-we-do">Services &amp; Rates</a>
+          <a href="#what-we-do">Service Catalogue</a>
           <a href="/uk-article-27-representative-investment-funds">For Investment Funds &amp; ManCos</a>
           <a href="privacy.html">Privacy Notice</a>
         </div>
@@ -1603,15 +1417,60 @@
   <script>
     (function () {
       const EMAIL = 'hello@housingfire.com';
+      const CAL_URL = 'https://cal.meetergo.com/firehouse/discovery-call';
+
       const navbar = document.getElementById('navbar');
       const mobileToggle = document.getElementById('mobileToggle');
       const mobileDrawer = document.getElementById('mobileDrawer');
+      const trackedSections = Array.from(document.querySelectorAll('main section[id]'));
+      const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"], .mobile-drawer a[href^="#"]'));
 
-      const updateNavbar = () => {
-        navbar.classList.toggle('scrolled', window.scrollY > 24);
-      };
-      updateNavbar();
-      window.addEventListener('scroll', updateNavbar, { passive: true });
+      function setActiveNav(id) {
+        navLinks.forEach(link => {
+          const isMatch = Boolean(id) && link.getAttribute('href') === `#${id}`;
+          link.classList.toggle('active', isMatch);
+          if (isMatch) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      function updateActiveNav() {
+        const scrollPos = window.scrollY;
+        const triggerLine = scrollPos + Math.min(window.innerHeight * 0.35, 280);
+        const atBottom = window.innerHeight + scrollPos >= document.documentElement.scrollHeight - 24;
+
+        if (atBottom && trackedSections.length) {
+          setActiveNav(trackedSections[trackedSections.length - 1].id);
+          return;
+        }
+
+        let currentId = '';
+        for (const section of trackedSections) {
+          if (section.offsetTop <= triggerLine) {
+            currentId = section.id;
+          }
+        }
+        setActiveNav(currentId);
+      }
+
+      let scrollTicking = false;
+      function handleScroll() {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        window.requestAnimationFrame(() => {
+          navbar.classList.toggle('scrolled', window.scrollY > 24);
+          updateActiveNav();
+          scrollTicking = false;
+        });
+      }
+
+      navbar.classList.toggle('scrolled', window.scrollY > 24);
+      updateActiveNav();
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      window.addEventListener('resize', updateActiveNav, { passive: true });
 
       mobileToggle?.addEventListener('click', () => {
         const open = mobileDrawer.classList.toggle('open');
@@ -1626,27 +1485,244 @@
         });
       });
 
-      // Tailored Support Accordion
-      const accItems = document.querySelectorAll('#servicesAccordion .acc-item');
-      accItems.forEach(item => {
-        const trigger = item.querySelector('.acc-trigger');
-        const icon = item.querySelector('.acc-icon');
-        trigger?.addEventListener('click', () => {
-          const isOpen = item.classList.contains('open');
-          accItems.forEach(other => {
-            other.classList.remove('open');
-            other.querySelector('.acc-trigger')?.setAttribute('aria-expanded', 'false');
-            const otherIcon = other.querySelector('.acc-icon');
-            if (otherIcon) otherIcon.textContent = '+';
-          });
-          if (!isOpen) {
-            item.classList.add('open');
-            trigger.setAttribute('aria-expanded', 'true');
-            if (icon) icon.innerHTML = '&minus;';
-          }
-        });
+      /* Service Catalogue Master-Detail */
+      const DPO_TIERS = [
+        {
+          name: 'Basic Retainer',
+          price: '£499',
+          unit: '/ month',
+          desc: 'For start-ups and self-sufficient teams seeking structured senior guidance from time to time.',
+          bullets: [
+            'Up to 3 hours of work per month',
+            'Non-statutory advisory role',
+            'Privacy notice, DPIA & contract reviews'
+          ]
+        },
+        {
+          name: 'Statutory DPO',
+          price: '£899',
+          unit: '/ month',
+          desc: 'For growing companies requiring a DPO to be registered with the Information Commission.',
+          bullets: [
+            'Up to one full day of work per month',
+            'Official registration as your DPO',
+            'Quarterly governance & board risk memo'
+          ]
+        },
+        {
+          name: 'Bespoke Retainer',
+          price: 'POA',
+          unit: '',
+          desc: 'For complex organisations (250+ staff and/or undertaking high-risk processing activities).',
+          bullets: [
+            'Guaranteed weekly senior capacity',
+            'UK GDPR, EU GDPR & AI governance',
+            'Custom SLAs & incident tabletop drills'
+          ]
+        }
+      ];
+
+      const SERVICES = [
+        {
+          code: '01',
+          title: 'Daily Contractor',
+          rate: 'From £799 / day',
+          desc: 'Experienced data protection professionals, engaged by the day. Cover an absence, clear a backlog or deliver a project, with no recruitment delay and no long-term commitment.',
+          bullets: [
+            'Respond to customer security & privacy questionnaires',
+            'Draft DPIAs, Legitimate Interests Assessments and Transfer Risk Assessments',
+            'Map your data and complete Article 30 records',
+            'Handle Information Commission correspondence and coordinate breach response support'
+          ],
+          links: [{ label: 'Scope this service →', href: CAL_URL, external: true }]
+        },
+        {
+          code: '02',
+          isDPO: true,
+          title: 'Retainers & DPO-as-a-Service',
+          rate: 'From £499 / mo',
+          desc: 'Retain a Senior Adviser, or appoint a statutory Data Protection Officer, whether your appointment is mandatory under UK GDPR or a voluntary choice to show customers you take this seriously. The cost is a fraction of a full-time hire.',
+          bullets: [],
+          links: [{ label: 'Discuss retainers & DPO', href: CAL_URL, external: true, asButton: true }]
+        },
+        {
+          code: '03',
+          title: 'UK Article 27 Representation',
+          rate: 'From £49 / mo',
+          desc: 'Based outside the UK but serving UK customers? We act as your designated UK representative before the Information Commission and UK data subjects.',
+          bullets: [
+            'Written appointment satisfying Article 27 UK GDPR, live within 48 hours',
+            'Designated London address for your public privacy notice',
+            'Secure hosting of your UK Article 30 Record of Processing Activities'
+          ],
+          links: [
+            { label: 'Appoint UK representative →', href: CAL_URL, external: true },
+            { label: 'For Investment Funds & ManCos →', href: '/uk-article-27-representative-investment-funds', external: false }
+          ]
+        },
+        {
+          code: '04',
+          title: 'GDPR Gap Analysis',
+          rate: 'From £3,995',
+          desc: 'A structured review of your current data processing, policies, vendor contracts and governance controls against UK GDPR requirements - resulting in a prioritised, practical remediation roadmap.',
+          bullets: [
+            'Red-amber-green risk register ranked by regulatory and commercial impact',
+            'One-page executive risk memo for Board sign-off',
+            'Sequenced 90-day remediation roadmap your team can deliver in milestones'
+          ],
+          links: [{ label: 'Request fixed-fee quote →', href: CAL_URL, external: true }]
+        },
+        {
+          code: '05',
+          title: 'Data Protection Training',
+          rate: 'From £1,950 / session',
+          desc: 'Role-specific workshops and briefings tailored to your industry and products.',
+          bullets: [
+            'Board briefings on governance and regulatory accountability',
+            'Engineering & product workshops covering Privacy by Design and AI',
+            'Attendance logs and tailored slide decks retained as audit evidence'
+          ],
+          links: [{ label: 'Book a training session →', href: CAL_URL, external: true }]
+        },
+        {
+          code: '06',
+          title: 'Supplier Due Diligence',
+          rate: 'From £2,800 / vendor',
+          desc: 'Independent privacy and security vetting of critical vendors, sub-processors and AI tools - covering Data Processing Agreements (DPAs), international transfer mechanisms and technical safeguards before you onboard.',
+          bullets: [
+            'Review of DPAs, sub-processor chains, security certifications & AI training terms',
+            'Transfer Risk Assessments (TRAs), UK Addendum & UK–US Data Bridge checks',
+            'Clear approve / approve-with-conditions / reject sign-off sheet'
+          ],
+          links: [{ label: 'Scope vendor vetting →', href: CAL_URL, external: true }]
+        },
+        {
+          code: '07',
+          title: 'Pre-Acquisition Due Diligence',
+          rate: 'Bespoke quote',
+          desc: 'Focused buy-side and sell-side data protection reviews for fund managers, acquirers and founders - identifying regulatory exposure, unlawful data assets, legacy breach liabilities and post-close integration priorities.',
+          bullets: [
+            'Data room review of lawful bases, consents, historic breaches & Information Commission filings',
+            'Red-flag report highlighting deal risks and warranty/indemnity points',
+            'Prioritised 100-day post-completion integration roadmap'
+          ],
+          links: [{ label: 'Scope deal diligence →', href: CAL_URL, external: true }]
+        }
+      ];
+
+      const rail = document.getElementById('mdRail');
+      const desktopPane = document.getElementById('mdDesktopPane');
+      let activeCode = '01';
+
+      function renderServiceSheet(service) {
+        const dpoMarkup = `
+          <div class="dpo-ledger">
+            ${DPO_TIERS.map(t => `
+              <div class="dpo-tier-band">
+                <div>
+                  <h4 class="dpo-tier-name">${t.name}</h4>
+                  <div class="dpo-tier-price">${t.price}${t.unit ? ` <span>${t.unit}</span>` : ''}</div>
+                  <p class="dpo-tier-desc">${t.desc}</p>
+                </div>
+                <div class="dpo-tier-right">
+                  <ul class="sheet-bullets">
+                    ${t.bullets.map(b => `<li>${b}</li>`).join('')}
+                  </ul>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        const standardBody = `
+          <div class="sheet-subhead">Typical Scope &amp; Deliverables</div>
+          <ul class="sheet-bullets">
+            ${service.bullets.map(b => `<li>${b}</li>`).join('')}
+          </ul>
+        `;
+
+        const footerLinks = service.links.length ? `
+          <div class="sheet-footer">
+            ${service.links.map(l => `
+              <a href="${l.href}"
+                 ${l.external ? 'target="_blank" rel="noopener noreferrer"' : ''}
+                 class="${l.asButton ? 'btn btn-red' : 'text-link-red'}">
+                ${l.label}
+              </a>
+            `).join('')}
+          </div>
+        ` : '';
+
+        return `
+          <article class="service-sheet">
+            <div>
+              <div class="sheet-header">
+                <h3 class="sheet-title">${service.title}</h3>
+                <span class="sheet-rate">${service.rate}</span>
+              </div>
+              <p class="sheet-desc">${service.desc}</p>
+              ${service.isDPO ? dpoMarkup : standardBody}
+            </div>
+            ${footerLinks}
+          </article>
+        `;
+      }
+
+      function renderServices() {
+        if (!rail || !desktopPane) return;
+        const current = SERVICES.find(s => s.code === activeCode) || SERVICES[0];
+
+        rail.innerHTML = SERVICES.map(s => {
+          const isActive = s.code === activeCode;
+          return `
+            <div class="md-row-wrap">
+              <button type="button"
+                      class="md-trigger ${isActive ? 'active' : ''}"
+                      data-code="${s.code}"
+                      role="tab"
+                      aria-selected="${isActive}">
+                <span class="md-trigger-left">
+                  <span class="md-code">${s.code}</span>
+                  <span class="md-title">${s.title}</span>
+                </span>
+                <span class="md-arrow" aria-hidden="true">→</span>
+              </button>
+              <div class="md-mobile-pane ${isActive ? 'open' : ''}">
+                ${isActive ? renderServiceSheet(s) : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        desktopPane.innerHTML = renderServiceSheet(current);
+        updateActiveNav();
+      }
+
+      rail?.addEventListener('click', (e) => {
+        const trigger = e.target.closest('.md-trigger');
+        if (!trigger) return;
+        activeCode = trigger.dataset.code;
+        renderServices();
       });
 
+      rail?.addEventListener('keydown', (e) => {
+        const trigger = e.target.closest('.md-trigger');
+        if (!trigger) return;
+        const idx = SERVICES.findIndex(s => s.code === trigger.dataset.code);
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          const nextIdx = e.key === 'ArrowDown'
+            ? (idx + 1) % SERVICES.length
+            : (idx - 1 + SERVICES.length) % SERVICES.length;
+          activeCode = SERVICES[nextIdx].code;
+          renderServices();
+          rail.querySelector(`.md-trigger[data-code="${activeCode}"]`)?.focus();
+        }
+      });
+
+      renderServices();
+
+      /* Contact Helpers */
       function copyText(text, btn, defaultLabel, copiedLabel) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text);
@@ -1669,7 +1745,7 @@
       document.getElementById('contactForm')?.addEventListener('submit', function (e) {
         e.preventDefault();
         const brief = document.getElementById('contactBrief').value.trim();
-        const subject = encodeURIComponent('Data Protection Enquiry — Firehouse Advisers');
+        const subject = encodeURIComponent('Data Protection Enquiry - Firehouse Advisers');
         window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${encodeURIComponent(brief)}`;
       });
 
